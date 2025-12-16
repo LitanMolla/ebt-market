@@ -6,11 +6,13 @@ import Cart from "../pages/Cart";
 import Checkout from "../pages/Checkout";
 import OrderSuccess from "../pages/OrderSuccess";
 import RootLayout from "../components/layout/RootLayout";
+import NotFound from "../pages/NotFound";
 
 const AppRoutes = createBrowserRouter([
   {
     path: "/",
     Component: RootLayout,
+    errorElement: <NotFound/>,
     children: [
       {
         index: true,

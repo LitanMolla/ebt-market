@@ -1,17 +1,14 @@
+import { useEffect, useState } from "react";
 import ProductCard from "../components/product/ProductCard";
 
 const Shop = () => {
   // static dummy products
-  const products = [
-    { id: "p1", title: "Wireless Headphone", price: 3500 },
-    { id: "p2", title: "Smart Watch", price: 2800 },
-    { id: "p3", title: "Bluetooth Speaker", price: 2200 },
-    { id: "p4", title: "Gaming Mouse", price: 1200 },
-    { id: "p5", title: "Laptop Backpack", price: 1800 },
-    { id: "p6", title: "USB Headset", price: 950 },
-    { id: "p7", title: "Power Bank", price: 1600 },
-    { id: "p8", title: "Keyboard", price: 1400 },
-  ];
+  const [products, setProducts] = useState([])
+  useEffect(()=>{
+    fetch('https://dummyjson.com/products')
+    .then(res=>res.json())
+    .then(data=>setProducts(data.products))
+  },[])
 
   return (
     <div className="bg-gray-950 text-gray-100">
@@ -57,7 +54,7 @@ const Shop = () => {
 
         {/* ================= PRODUCT GRID ================= */}
         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {products.map((product) => (
+          {products?.slice(0,8).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>

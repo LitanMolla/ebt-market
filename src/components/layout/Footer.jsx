@@ -71,7 +71,7 @@ const Footer = () => {
               placeholder="Your email"
               className="w-full bg-gray-800 border border-gray-700 rounded-l-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-indigo-500"
             />
-            <button className="btn btn-primary rounded-l-none">
+            <button className="btn btn-primary rounded-l-none!">
               Subscribe
             </button>
           </div>
@@ -86,7 +86,7 @@ const Footer = () => {
             © {new Date().getFullYear()} EBT Market. All rights reserved.
           </p>
           <p className="mt-2 md:mt-0">
-            Built with ❤️ using React & Tailwind
+            Built with ❤️ Team A
           </p>
         </div>
       </div>

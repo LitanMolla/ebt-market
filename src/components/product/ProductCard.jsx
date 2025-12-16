@@ -1,16 +1,16 @@
 import { Link } from "react-router";
 
 const ProductCard = ({ product }) => {
-  const { id, title, price, image } = product || {};
-
+  const { id, title, price, thumbnail } = product || {};
+  
   return (
     <div className="bg-gray-900 border border-gray-800 rounded-xl p-4 hover:border-indigo-500 transition">
 
       {/* Image */}
-      <div className="h-40 bg-gray-800 rounded-lg mb-4 flex items-center justify-center text-gray-500">
-        {image ? (
+      <div className="h-40 bg-gray-800 rounded-lg mb-4 flex items-center justify-center text-gray-500 object-cover">
+        {thumbnail ? (
           <img
-            src={image}
+            src={thumbnail}
             alt={title}
             className="h-full w-full object-cover rounded-lg"
           />

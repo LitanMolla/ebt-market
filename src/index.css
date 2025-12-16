@@ -24,3 +24,6 @@
 .btn-danger {
   @apply bg-red-600 text-white hover:bg-red-500 focus:ring-red-500 focus:ring-offset-gray-950;
 }
+button{
+  cursor: pointer;
+}

@@ -1,21 +1,28 @@
 import { Link } from "react-router";
 import ProductCard from "../components/product/ProductCard";
+import { useEffect, useState } from "react";
 
 const Home = () => {
+  const [products, setProducts] = useState([])
+  useEffect(()=>{
+    fetch('https://dummyjson.com/products')
+    .then(res=>res.json())
+    .then(data=>setProducts(data.products))
+  },[])
   return (
     <div className="bg-gray-950 text-gray-100">
 
       {/* ================= HERO SECTION ================= */}
       <section className="bg-gradient-to-b from-gray-900 to-gray-950">
         <div className="container py-20 grid md:grid-cols-2 gap-10 items-center">
-          
+
           {/* Left */}
           <div>
             <h1 className="text-4xl md:text-5xl font-bold leading-tight">
               Welcome to <span className="text-indigo-400">EBT Market</span>
             </h1>
             <p className="mt-4 text-gray-400 max-w-md">
-              Everything you need, one place.  
+              Everything you need, one place.
               Smart shopping experience with modern design.
             </p>
 
@@ -31,8 +38,8 @@ const Home = () => {
 
           {/* Right (Image placeholder) */}
           <div className="hidden md:block">
-            <div className="h-80 bg-gray-800 border border-gray-700 rounded-2xl flex items-center justify-center text-gray-500">
-              Hero Image
+            <div className="h-80 bg-gray-800 border border-gray-700 rounded-2xl flex items-center justify-center text-gray-500 overflow-hidden">
+              <img className="w-full h-full object-cover bg-right" src="https://img.freepik.com/premium-photo/shopping-concept-close-up-portrait-young-beautiful-attractive-redhair-girl-smiling-looking-camera_1258-116652.jpg?semt=ais_hybrid&w=740&q=80" alt="" />
             </div>
           </div>
         </div>
@@ -76,9 +83,9 @@ const Home = () => {
           </Link>
         </div>
 
-        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
-          {[1, 2, 3, 4].map((item) => (
-            <ProductCard key={item} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {products?.slice(0,4).map((item) => (
+            <ProductCard product={item} key={item.id} />
           ))}
         </div>
       </section>
