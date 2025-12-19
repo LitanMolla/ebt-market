@@ -6,6 +6,7 @@ const Shop = () => {
   // static dummy products
   const [products, setProducts] = useState([])
   const [categories, setCategories] = useState([])
+  const [skip, setSkip] = useState(0)
   useEffect(() => {
     axios('https://dummyjson.com/products')
       .then(res => setProducts(res.data.products))
@@ -26,6 +27,7 @@ const Shop = () => {
     try {
       const productsByCategory = await axios(category ? `https://dummyjson.com/products/category/${category}` : 'https://dummyjson.com/products')
       setProducts(productsByCategory.data.products)
+      setSkip(0)
     } catch (error) {
 
     } finally {
@@ -34,12 +36,15 @@ const Shop = () => {
   }
   const handleSort = async (e) => {
     const sort = e.target.value;
-    if (!sort) {
-      const res = await axios('https://dummyjson.com/products')
-      return setProducts(res.data.products)
-    }
     const sortProducts = [...products].sort((a, b) => sort === 'dsc' && a.price - b.price || sort === 'asc' && b.price - a.price)
     setProducts(sortProducts)
+  }
+  // paginaton
+  const limit = 8;
+  const pages = [...Array(Math.ceil(products?.length / limit))]
+  const handlePagination = (i) => {
+    // console.log(i)
+    setSkip(limit * i)
   }
   return (
     <div className="bg-gray-950 text-gray-100">
@@ -73,7 +78,7 @@ const Shop = () => {
             </select>
 
             <select onChange={handleSort} className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none">
-              <option selected value={''}>Sort by</option>
+              <option value={''}>Sort by</option>
               <option value={'dsc'}>Price: Low to High</option>
               <option value={'asc'}>Price: High to Low</option>
             </select>
@@ -82,7 +87,7 @@ const Shop = () => {
 
         {/* ================= PRODUCT GRID ================= */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {products?.slice(0, 8).map((product) => (
+          {products?.slice(skip, skip + limit).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
@@ -91,26 +96,9 @@ const Shop = () => {
         <div className="mt-12 flex justify-center">
           <div className="flex items-center gap-2">
 
-            <button className="px-3 py-2 text-sm rounded-lg border border-gray-700 text-gray-400 hover:bg-gray-800">
-              Prev
-            </button>
-
-            <button className="px-3 py-2 text-sm rounded-lg bg-indigo-600 text-white">
-              1
-            </button>
-
-            <button className="px-3 py-2 text-sm rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800">
-              2
-            </button>
-
-            <button className="px-3 py-2 text-sm rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800">
-              3
-            </button>
-
-            <button className="px-3 py-2 text-sm rounded-lg border border-gray-700 text-gray-400 hover:bg-gray-800">
-              Next
-            </button>
-
+            {skip >= limit && <button onClick={() => setSkip((prv) => prv - limit)} className="px-3 py-2 text-sm rounded-lg border border-gray-700 text-gray-400 hover:bg-gray-800">Prev</button>}
+            {products.length > limit && pages?.map((_, i) => <button key={i} onClick={() => handlePagination(i)} className={`${i === (skip / limit) && 'bg-indigo-600 text-white'} px-3 py-2 text-sm rounded-lg border border-gray-700 text-gray-400 hover:bg-gray-800`}>{i + 1}</button>)}
+            {skip + limit < products.length && <button onClick={() => setSkip((prv) => prv + limit)} className="px-3 py-2 text-sm rounded-lg border border-gray-700 text-gray-400 hover:bg-gray-800">Next</button>}
           </div>
         </div>
 
