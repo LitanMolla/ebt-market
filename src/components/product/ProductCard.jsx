@@ -1,13 +1,13 @@
 import { Link } from "react-router";
 
 const ProductCard = ({ product }) => {
-  const { id, title, price, thumbnail } = product || {};
-  
+  const { id, title, price, thumbnail, category } = product || {};
+
   return (
-    <div className="bg-gray-900 border border-gray-800 rounded-xl p-4 hover:border-indigo-500 transition">
+    <div className="bg-gray-900 border border-gray-800 rounded-xl  hover:border-indigo-500 transition overflow-hidden">
 
       {/* Image */}
-      <div className="h-40 bg-gray-800 rounded-lg mb-4 flex items-center justify-center text-gray-500 object-cover">
+      <div className="h-60 bg-gray-800 flex items-center justify-center text-gray-500 object-cover">
         {thumbnail ? (
           <img
             src={thumbnail}
@@ -20,13 +20,18 @@ const ProductCard = ({ product }) => {
       </div>
 
       {/* Info */}
-      <h3 className="text-gray-100 font-medium line-clamp-1">
+      <div className="p-4">
+        <h3 className="text-gray-100 font-medium line-clamp-1">
         {title}
       </h3>
-      <p className="text-sm text-gray-400 mt-1">
-        ৳ {price}
-      </p>
-
+      <div className="flex justify-between">
+        <p className="text-sm text-gray-400 mt-1">
+          $ {price}
+        </p>
+        <p className="text-sm text-gray-400 mt-1 capitalize">
+          {category}
+        </p>
+      </div>
       {/* Actions */}
       <div className="mt-4 flex gap-3">
         <button className="btn btn-primary btn-sm flex-1">
@@ -39,6 +44,7 @@ const ProductCard = ({ product }) => {
         >
           View Details
         </Link>
+      </div>
       </div>
     </div>
   );

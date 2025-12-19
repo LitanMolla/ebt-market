@@ -1,15 +1,46 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../components/product/ProductCard";
+import axios from "axios";
 
 const Shop = () => {
   // static dummy products
   const [products, setProducts] = useState([])
-  useEffect(()=>{
-    fetch('https://dummyjson.com/products')
-    .then(res=>res.json())
-    .then(data=>setProducts(data.products))
-  },[])
+  const [categories, setCategories] = useState([])
+  useEffect(() => {
+    axios('https://dummyjson.com/products')
+      .then(res => setProducts(res.data.products))
+      .catch(error => {
+        console.log(error.message)
+      })
+      .finally(() => {
 
+      })
+  }, [])
+  useEffect(() => {
+    axios('https://dummyjson.com/products/categories')
+      .then(res => setCategories(res.data))
+  }, [])
+  // console.log(categories)
+  const handleCategory = async (event) => {
+    const category = event.target.value;
+    try {
+      const productsByCategory = await axios(category ? `https://dummyjson.com/products/category/${category}` : 'https://dummyjson.com/products')
+      setProducts(productsByCategory.data.products)
+    } catch (error) {
+
+    } finally {
+
+    }
+  }
+  const handleSort = async (e) => {
+    const sort = e.target.value;
+    if (!sort) {
+      const res = await axios('https://dummyjson.com/products')
+      return setProducts(res.data.products)
+    }
+    const sortProducts = [...products].sort((a, b) => sort === 'dsc' && a.price - b.price || sort === 'asc' && b.price - a.price)
+    setProducts(sortProducts)
+  }
   return (
     <div className="bg-gray-950 text-gray-100">
       <div className="container py-12">
@@ -36,25 +67,22 @@ const Shop = () => {
 
           {/* Filters */}
           <div className="flex gap-3">
-            <select className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none">
-              <option>All Categories</option>
-              <option>Electronics</option>
-              <option>Accessories</option>
-              <option>Gadgets</option>
+            <select onChange={handleCategory} className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none">
+              <option value={''}>All Categories</option>
+              {categories?.map(category => (<option key={category.slug} value={category.slug}>{category.name}</option>))}
             </select>
 
-            <select className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none">
-              <option>Sort by</option>
-              <option>Price: Low to High</option>
-              <option>Price: High to Low</option>
-              <option>Newest</option>
+            <select onChange={handleSort} className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none">
+              <option selected value={''}>Sort by</option>
+              <option value={'dsc'}>Price: Low to High</option>
+              <option value={'asc'}>Price: High to Low</option>
             </select>
           </div>
         </div>
 
         {/* ================= PRODUCT GRID ================= */}
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {products?.slice(0,8).map((product) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {products?.slice(0, 8).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
