@@ -4,24 +4,26 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router";
 import { addtocart } from "../features/cart/cartSlice";
 import { toast } from "react-toastify";
+import Loader from "../components/ui/Loader";
 
 const ProductDetails = () => {
   const dispatch = useDispatch()
   const { id } = useParams()
   const [product, setProduct] = useState({})
   const [productPhoto, setProductPhoto] = useState('')
-  const cart = useSelector((state)=>state.cart)
+  const cart = useSelector((state) => state.cart)
+  const [loadin, setLoading] = useState(true)
   useEffect(() => {
     axios(`https://dummyjson.com/products/${id}`)
       .then(res => setProduct(res.data))
       .catch(() => { })
-      .finally()
+      .finally(setLoading(false))
   }, [id])
   const { title, price, thumbnail, category, description, brand, stock, images } = product || {};
   const handleAddTOCart = () => {
     const isExist = cart.some(item => item.id === Number(id))
     if (isExist) return toast.warn('This product already exist in your cart')
-    dispatch(addtocart({ ...product, quantity: 1 }))
+      dispatch(addtocart({ ...product, quantity: 1 }))
     toast.success(`Product was added to your cart.`)
   }
   return (
@@ -29,7 +31,8 @@ const ProductDetails = () => {
       <div className="container py-12 grid md:grid-cols-2 gap-10">
 
         {/* ================= IMAGE SECTION ================= */}
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        {loadin && !title ? <Loader /> : 
+        title && <> <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
 
           {/* Main Image */}
           <div className="h-80 w-full bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 mb-4">
@@ -48,8 +51,6 @@ const ProductDetails = () => {
             ))}
           </div>
         </div>
-
-        {/* ================= DETAILS SECTION ================= */}
         <div>
           <h1 className="text-3xl font-bold mb-3">
             {title}
@@ -86,6 +87,11 @@ const ProductDetails = () => {
             </Link>
           </div>
         </div>
+        </>
+        
+        }
+
+        
 
       </div>
     </div>
