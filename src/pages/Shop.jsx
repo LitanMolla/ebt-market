@@ -101,7 +101,7 @@ const Shop = () => {
               <option value={''}>All Categories</option>
               {categories?.map(category => (<option key={category.slug} value={category.slug}>{category.name}</option>))}
             </select>
-
+            {/* Sort */}
             <select onChange={handleSort} className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none">
               <option value={''}>Sort by</option>
               <option value={'dsc'}>Price: Low to High</option>
@@ -109,15 +109,12 @@ const Shop = () => {
             </select>
           </div>
         </div>
-
         {/* ================= PRODUCT GRID ================= */}
         {isPending ? <Loader /> : <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {products?.slice(skip, skip + limit).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>}
-
-
         {/* ================= PAGINATION ================= */}
         <div className="mt-12 flex justify-center">
           <div className="flex items-center gap-2">
